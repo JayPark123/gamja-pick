@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>감자의 Pick · 20만 원+ 고단가 큐레이션</title>
+<meta name="description" content="감자가 직접 고른 20만 원 이상 노트북·태블릿, 가전·생활, 음향·데스크, 패션·잡화 큐레이션. 이 페이지의 구매 링크는 제휴 링크이며, 구매 시 운영자가 일정액의 수수료를 제공받습니다.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="감자의 Pick · 20만 원+ 고단가 큐레이션">
+<meta property="og:description" content="20만 원 이상, 살 만한 것만 모았습니다. 노트북·태블릿·가전·음향·패션 고단가 큐레이션.">
+<meta property="og:type" content="website">
+<!-- 배포 후 아래 주소를 실제 사이트 주소로 바꿔 주세요 (예: https://gamja-pick.vercel.app/) -->
+<!-- <meta property="og:url" content="https://example.com/"> -->
+<!-- <link rel="canonical" href="https://example.com/"> -->
+<style>
+  :root {
+    --ground: #F5F6F8;
+    --card: #FFFFFF;
+    --fill: #F1F3F5;
+    --text: #141518;
+    --quiet: #5F6570;
+    --faint: #9AA0A8;
+    --key: #141518;
+    --on-key: #FFFFFF;
+    --hair: rgb(20 21 24 / .08);
+    --amber-bg: #FFF6E5;
+    --amber-text: #7A4A00;
+    --amber-line: rgb(122 74 0 / .18);
+    --p-coupang: #E4572E;
+    --p-naver: #03A65A;
+    --p-musinsa: #141518;
+    --p-ably: #D6336C;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0E0F12;
+      --card: #1A1C21;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F3F4F6;
+      --quiet: #B4B9C3;
+      --faint: #7E8490;
+      --key: #F3F4F6;
+      --on-key: #111214;
+      --hair: rgb(255 255 255 / .10);
+      --amber-bg: rgb(251 191 36 / .12);
+      --amber-text: #FCD34D;
+      --amber-line: rgb(251 191 36 / .28);
+      --p-coupang: #FF8A65;
+      --p-naver: #4ADE80;
+      --p-musinsa: #E5E7EB;
+      --p-ably: #F472B6;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+
+  /* ── 공정위 대가성 안내 배너 (상단 고정) ── */
+  .disc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--amber-bg);
+    color: var(--amber-text);
+    border-bottom: 1px solid var(--amber-line);
+    font-size: 12.5px;
+    line-height: 1.5;
+    padding: 8px 16px;
+    text-align: center;
+  }
+  .disc-bar strong { font-weight: 700; margin-right: 4px; }
+  .disc-bar .disc-inner { max-width: 1120px; margin: 0 auto; }
+
+  /* ── 사이트 헤더 ── */
+  .site-head { background: var(--card); border-bottom: 1px solid var(--hair); }
+  .head-inner { max-width: 1120px; margin: 0 auto; padding: 16px 20px 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+  .brand { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-decoration: none; }
+  .brand b { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .brand span { font-size: 14.5px; font-weight: 600; color: var(--quiet); letter-spacing: -0.01em; }
+  .head-note { font-size: 12px; color: var(--quiet); }
+
+  /* ── 본문 ── */
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 22px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .intro h1 { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
+  .intro .lead { margin: 8px 0 0; max-width: 680px; font-size: 14.5px; line-height: 1.6; color: var(--quiet); }
+  @media (min-width: 800px) {
+    .intro h1 { font-size: 32px; }
+  }
+
+  .controls { display: flex; flex-direction: column; gap: 10px; }
+  .search {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    width: 100%;
+    min-height: 50px;
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    padding: 0 16px;
+  }
+  .search::placeholder { color: var(--faint); }
+  .search:focus { outline: 2px solid var(--key); outline-offset: -2px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row-label { font-size: 12px; font-weight: 600; color: var(--quiet); margin-right: 2px; }
+  .chip {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, background 160ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+  .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; color: var(--quiet); }
+  .pending-note { color: var(--amber-text); background: var(--amber-bg); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; }
+  .checked { font-size: 12px; color: var(--quiet); }
+
+  .grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+  @media (max-width: 430px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: 999px;
+    padding: 4px 9px;
+    background: var(--fill);
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .tag-plus { color: var(--text); }
+  .tag-wait { color: var(--amber-text); background: var(--amber-bg); }
+  .tag-plat { display: inline-flex; align-items: center; gap: 5px; color: var(--text); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--quiet); display: inline-block; flex: 0 0 auto; }
+  .tag-plat[data-p="쿠파스"] .dot { background: var(--p-coupang); }
+  .tag-plat[data-p="쇼핑커넥트"] .dot { background: var(--p-naver); }
+  .tag-plat[data-p="무신사"] .dot { background: var(--p-musinsa); }
+  .tag-plat[data-p="에이블리"] .dot { background: var(--p-ably); }
+  .title { margin: 4px 0 0; font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
+  .hook { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text); }
+  .price-row { margin-top: auto; display: flex; align-items: baseline; gap: 6px; padding-top: 6px; }
+  .price { font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .price-cap { font-size: 12px; color: var(--quiet); }
+  .buy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    margin-top: 4px;
+    border-radius: 999px;
+    background: var(--key);
+    color: var(--on-key);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .buy:active { transform: scale(.98); }
+  .buy .ic { width: 18px; height: 18px; }
+  .buy-off { background: var(--fill); color: var(--quiet); cursor: default; }
+  .cdisc { margin: 2px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--quiet); }
+
+  .empty { background: var(--card); border-radius: 20px; padding: 30px 20px; text-align: center; font-size: 14px; color: var(--quiet); line-height: 1.6; }
+  .empty strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 15px; }
+
+  /* ── 운영자 안내·채널·고지 ── */
+  .info, .channels, .notice {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .info h2, .channels h2, .notice h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+  @media (min-width: 800px) {
+    .info, .channels, .notice { padding: 24px; }
+  }
+  .info-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .info-card { background: var(--fill); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .info-card h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  .info-card p, .info-card li { margin: 0; font-size: 13px; line-height: 1.6; color: var(--quiet); }
+  .info-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+  .info-card a { color: var(--text); }
+  .ph-tag { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 999px; padding: 2px 8px; background: var(--amber-bg); color: var(--amber-text); margin-left: 4px; white-space: nowrap; }
+  .chan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .chan-list li { background: var(--fill); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .chan-list a { font-size: 14px; font-weight: 700; text-decoration: none; color: var(--text); }
+  .chan-list a:hover { text-decoration: underline; }
+  .chan-list span { font-size: 12px; color: var(--quiet); line-height: 1.5; }
+  .notice p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--quiet); }
+  .notice strong { color: var(--text); }
+  .notice ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.65; color: var(--quiet); }
+  .tiny { margin: 0; font-size: 12px; line-height: 1.6; color: var(--quiet); }
+
+  .foot { margin-top: 6px; padding-top: 18px; border-top: 1px solid var(--hair); display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.65; color: var(--quiet); }
+  .foot p { margin: 0; }
+</style>
+</head>
+<body id="top">
+
+<!-- 공정위 대가성 안내 — 스크롤해도 상단에 고정 -->
+<div class="disc-bar" role="note">
+  <div class="disc-inner"><strong>광고 공시</strong>이 페이지의 구매 링크를 통해 구매가 발생하면 운영자는 쿠팡 파트너스 · 네이버 쇼핑 커넥트 · 무신사 큐레이터 · 에이블리 크리에이터로부터 일정액의 수수료를 제공받습니다.</div>
+</div>
+
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="#top"><b>감자의 Pick</b> <span>· 20만 원+ 고단가 큐레이션</span></a>
+    <span class="head-note">링크 통해 구매 시 수수료를 받을 수 있는 제휴 링크예요</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>20만 원 이상, 살 만한 것만 골랐습니다</h1>
+    <p class="lead">노트북·태블릿, 가전·생활, 음향·데스크, 패션·잡화 — 2026년 12월 25일 국내 판매처 최저가를 확인한 20만 원 이상 제품만 모았습니다. 표시 가격은 판매처 사정과 세일 기간에 따라 달라질 수 있어요.</p>
+  </section>
+
+  <section class="controls" aria-label="상품 검색과 필터">
+    <input id="search" class="search" type="search" placeholder="상품·키워드 검색 (예: 맥북, 로봇청소기, 패딩)" autocomplete="off" aria-label="상품 검색">
+    <div class="chip-row" id="catChips" role="group" aria-label="카테고리 필터"></div>
+    <div class="chip-row" id="platChips" role="group" aria-label="플랫폼 필터"></div>
+  </section>
+
+  <div class="meta-row">
+    <span id="resultCount">총 0개 상품</span>
+    <span id="pendingNote" class="pending-note" hidden></span>
+    <span class="checked" id="checkedNote">가격 확인일 2026-12-25</span>
+  </div>
+
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <div id="empty" class="empty" hidden><strong>조건에 맞는 상품이 없어요</strong>검색어를 지우거나 다른 카테고리·플랫폼을 골라 보세요.</div>
+
+  <section class="info" aria-label="운영자 안내">
+    <h2>운영자 안내</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>이 사이트는</h3>
+        <p>감자의 Pick은 20만 원 이상 고단가 제품을 카테고리별로 골라 소개하는 개인 큐레이션 사이트입니다. 노트북·태블릿, 가전·생활, 음향·데스크, 패션·잡화 4개 카테고리로 나눠 주기적으로 갱신합니다.</p>
+      </div>
+      <div class="info-card">
+        <h3>고르는 기준</h3>
+        <ul>
+          <li>20만 원 이상 제품만 다룹니다.</li>
+          <li>제조사 공개 스펙과 판매처 최저가를 함께 확인합니다.</li>
+          <li>가격 변동 폭이 큰 제품은 최근 최저가를 함께 적습니다.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>가격·정보 기준</h3>
+        <p>표시 가격은 2026-12-25 기준 주요 판매처 최저가입니다. 가격·재고·할인 조건은 판매처 사정에 따라 시점마다 달라질 수 있으니 구매 전 판매처 페이지에서 최종 가격을 꼭 확인하세요.</p>
+      </div>
+      <div class="info-card">
+        <h3>문의</h3>
+        <p>이메일: <a href="mailto:hello@example.com">hello@example.com</a><span class="ph-tag" data-placeholder="true">플레이스홀더</span></p>
+        <p>상품 정보 수정 요청, 협업·제휴 문의도 같은 이메일로 받습니다. (운영자 이메일로 바꿔 주세요)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="channels" aria-label="운영 채널 소개">
+    <h2>운영 채널</h2>
+    <ul class="chan-list">
+      <li>
+        <a href="https://x.com/blueprinteagle" target="_blank" rel="noopener">X · @blueprinteagle</a>
+        <span>고단가 큐레이션과 짠테크 이야기</span>
+      </li>
+      <li>
+        <a href="https://www.threads.net/@halfday.log" target="_blank" rel="noopener">스레드 · @halfday.log</a>
+        <span>반나절, 30대 생활비와 체감 물가</span>
+      </li>
+      <li>
+        <a href="https://blog.naver.com/baekmile_" target="_blank" rel="noopener">네이버 블로그 · 백마일의 현실 돈공부</a>
+        <span>돈·재테크·생활비 실사용 기록</span>
+      </li>
+      <li>
+        <a href="https://naturallonglife.tistory.com" target="_blank" rel="noopener">티스토리 · 감자 빌드노트</a>
+        <span>12년 차 자영업자의 AI 부업 빌드 기록</span>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/kim.danjeong/" target="_blank" rel="noopener">인스타그램 · @kim.danjeong</a>
+        <span>무신사 큐레이터 샵 '김단정'의 패션 큐레이션</span>
+      </li>
+    </ul>
+    <p class="tiny">채널마다 다루는 주제가 달라요. 제휴 링크는 각 채널의 글과 이 사이트에서만 사용합니다.</p>
+  </section>
+
+  <section class="notice" aria-label="광고·제휴 고지">
+    <h2>광고·제휴 고지</h2>
+    <p><strong>대가성 고지:</strong> 이 페이지의 구매 링크는 제휴 링크(어필리에이트)입니다. 링크를 통해 구매가 발생하면 운영자가 쿠팡 파트너스 · 네이버 쇼핑 커넥트 · 무신사 큐레이터 · 에이블리 크리에이터 프로그램으로부터 일정액의 수수료를 제공받습니다. 구매 가격에는 영향을 주지 않습니다.</p>
+    <ul>
+      <li>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</li>
+      <li>이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</li>
+      <li>이 포스팅은 무신사 큐레이터 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</li>
+      <li>이 포스팅은 에이블리 크리에이터 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</li>
+    </ul>
+    <p>상품 가격·재고·할인 조건은 판매처 사정에 따라 시점마다 달라질 수 있습니다. 상품 정보는 제조사·판매처 공개 정보를 바탕으로 하며, 구매 결정은 구매자 본인의 판단으로 해 주세요.</p>
+  </section>
+
+  <footer class="foot">
+    <p>이 페이지의 모든 구매 링크는 제휴 링크(어필리에이트)입니다. 링크를 통해 구매가 발생하면 운영자가 각 제휴 프로그램으로부터 일정액의 수수료를 제공받습니다.</p>
+    <p>상품 가격·재고·할인 조건은 판매처 사정에 따라 시점마다 달라질 수 있으니, 구매 전 판매처 페이지에서 최종 가격을 꼭 확인하세요.</p>
+    <p>© 2026 감자의 Pick</p>
+  </footer>
+</main>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   상품 목록 — 여기만 고치면 돼요
+   ───────────────────────────────────────────────────────────────
+   ★ 제휴 링크 교체 3단계
+     1) 아래 PRODUCTS에서 바꿀 상품의 url을 찾아요. 아직 미연결인 상품은
+        '#link-pending' (제휴 링크 연결 대기) 상태예요.
+     2) 본인 제휴 링크(https://로 시작)를 url에 그대로 붙여 넣어요.
+        · 예: url: 'https://내가-발급받은-제휴링크-주소'
+     3) 저장하고 배포하면 끝. url이 https://로 바뀐 상품은
+        카드 배지가 사라지고 버튼이 '최저가 확인하기'로 자동 활성화돼요.
+
+   ★ subId 연동 (피클 미니앱 '제휴 고단가 · subId 보드' / site_curate)
+     · 쿠파스(쿠팡 파트너스) 링크에는 DEFAULT_SUBID('site_curate')가
+       자동으로 붙어요. 링크에 이미 subId=가 있으면 그대로 둬요.
+     · 다른 채널용으로 바꾸고 싶으면 그 상품에 subId: 'x_routine' 처럼 추가해요.
+     · 쇼핑커넥트·무신사·에이블리 링크는 각 프로그램이 준 링크를 그대로 넣어요.
+
+   필드 설명
+     id        고유 id (영문·숫자·하이픈, 겹치지 않게)
+     title     카드 제목 (상품명)
+     category  '노트북·태블릿' | '가전·생활' | '음향·데스크' | '패션·잡화'
+     platform  '쿠파스' | '쇼핑커넥트' | '무신사' | '에이블리'
+     price     판매가(원) — 숫자만, 콤마 없이 (20만 원 이상만 넣기)
+     hook      핵심 장점 한 줄
+     url       제휴 링크 (미연결이면 '#link-pending' 그대로 두기)
+     subId     (선택) 기본은 DEFAULT_SUBID 사용, 채널별로 바꿀 때만 적기
+
+   · 가격을 다시 조사한 날은 아래 PRICE_CHECKED를 바꿔 주세요.
+   · 2026-12-25 조사 가격: 10개 모두 200,000원 이상.
+   ═══════════════════════════════════════════════════════════════ */
+var PRICE_CHECKED = '2026-12-25';
+var DEFAULT_SUBID = 'site_curate'; // '제휴 고단가 · subId 보드'의 '외부 큐레이션 사이트' 코드
+
+const PRODUCTS = [
+  {
+    id: 'macbook-air-13-m4',
+    title: 'Apple 맥북 에어 13 M4 (16GB·256GB)',
+    category: '노트북·태블릿',
+    platform: '쿠파스',
+    price: 1590000,
+    hook: '애플 공식 출시가 1,590,000원. 16GB 램 기본에 1.24kg·최대 18시간 배터리 — 12/25 최저 1,478,600원대.',
+    url: 'https://link.coupang.com/a/jNhLgOij0e'
+  },
+  {
+    id: 'lg-gram-16-ultra5',
+    title: 'LG 그램 16 (16ZD90S-GX5VK · Ultra5·16GB·256GB)',
+    category: '노트북·태블릿',
+    platform: '쿠파스',
+    price: 1665000,
+    hook: '16인치 WQXGA에 1,199g — 쿠팡 1,665,000원(12/24). 최근 3개월 최저 1,371,000원까지 내려간 적 있어요.',
+    url: 'https://link.coupang.com/a/jNhMbHFYYK'
+  },
+  {
+    id: 'ipad-air-11-m3',
+    title: 'Apple 아이패드 에어 11 M3 Wi-Fi 128GB',
+    category: '노트북·태블릿',
+    platform: '쇼핑커넥트',
+    price: 966000,
+    hook: '출시가 949,000원. M3 칩·8GB 램·460g — 12/25 최저가 966,000원.',
+    url: '#link-pending'
+  },
+  {
+    id: 'roborock-s10-maxv-ultra',
+    title: '로보락 S10 MaxV Ultra 로봇청소기 (블랙)',
+    category: '가전·생활',
+    platform: '쿠파스',
+    price: 1510000,
+    hook: '2026년 2월 출시, 100℃ 고온수 세척. 12/24 최저 1,510,000원(쿠팡), 최근 3주 최저 1,440,000원.',
+    url: 'https://link.coupang.com/a/jNhM85c2aO'
+  },
+  {
+    id: 'dyson-v16-piston-animal',
+    title: '다이슨 V16 피스톤 애니멀 무선청소기 (DS60)',
+    category: '가전·생활',
+    platform: '쇼핑커넥트',
+    price: 1085800,
+    hook: '출고가 1,290,000원·흡입력 315W. 12/25 최저 1,085,800원(G마켓).',
+    url: '#link-pending'
+  },
+  {
+    id: 'lg-puricare-360-as335nsac',
+    title: 'LG 퓨리케어 360도 오브제컬렉션 AS335NSAC (33평형)',
+    category: '가전·생활',
+    platform: '쿠파스',
+    price: 1068890,
+    hook: '33평형 360° 청정. 12/24 기준 역대 최저 1,068,890원.',
+    url: 'https://link.coupang.com/a/jNhOWf0rJt'
+  },
+  {
+    id: 'sony-wh-1000xm6',
+    title: '소니 WH-1000XM6 노이즈캔슬링 헤드폰 (블랙)',
+    category: '음향·데스크',
+    platform: '쇼핑커넥트',
+    price: 467990,
+    hook: '출시가 619,000원. 12/25 최저 467,990원, 12/24 커뮤니티 특가 419,000원.',
+    url: '#link-pending'
+  },
+  {
+    id: 'dell-u2725qe',
+    title: 'Dell UltraSharp U2725QE 4K 모니터 (27인치·120Hz)',
+    category: '음향·데스크',
+    platform: '쇼핑커넥트',
+    price: 903990,
+    hook: '4K IPS Black·120Hz·썬더볼트4. 12/25 최저 903,990원, 주요 몰 94만 원대.',
+    url: '#link-pending'
+  },
+  {
+    id: 'tnf-1996-nuptse-nj1ds65a',
+    title: '노스페이스 남성 1996 레트로 눕시 다운 자켓 (NJ1DS65A)',
+    category: '패션·잡화',
+    platform: '무신사',
+    price: 377100,
+    hook: '정가 419,000원, 무신사 10% 할인 377,100원(12/24). 리사이클 다운·내장 후드.',
+    url: '#link-pending'
+  },
+  {
+    id: 'salomon-xt-6-l41086600',
+    title: '살로몬 XT-6 스니커즈 (L41086600 · 블랙)',
+    category: '패션·잡화',
+    platform: '에이블리',
+    price: 289000,
+    hook: '정가 373,230원, 에이블리 22% 할인 289,000원. 고어텍스가 아닌 기본 XT-6.',
+    url: '#link-pending'
+  }
+];
+
+const CATEGORIES = ['전체', '노트북·태블릿', '가전·생활', '음향·데스크', '패션·잡화'];
+const PLATFORMS = ['전체', '쿠파스', '쇼핑커넥트', '무신사', '에이블리'];
+
+/* 플랫폼별 표준 대가성 문구 — 카드 하단에 자동으로 붙어요 */
+const DISCLOSURE = {
+  '쿠파스': '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+  '쇼핑커넥트': '이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.',
+  '무신사': '이 포스팅은 무신사 큐레이터 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.',
+  '에이블리': '이 포스팅은 에이블리 크리에이터 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
+};
+
+var state = { cat: '전체', plat: '전체', q: '' };
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function fmtWon(n) {
+  var v = Number(n || 0);
+  return (isFinite(v) ? v : 0).toLocaleString('ko-KR') + '원';
+}
+function isReadyUrl(u) {
+  return /^https?:\/\//i.test(String(u || '').trim());
+}
+/* 쿠팡 파트너스 링크에만 subId를 자동으로 붙여요 (이미 있으면 그대로) */
+function withSubId(u, p) {
+  var raw = String(u || '').trim();
+  if (!isReadyUrl(raw)) return raw;
+  var sid = (p && p.subId != null) ? String(p.subId).trim() : DEFAULT_SUBID;
+  if (!sid) return raw;
+  var isCoupang = (p && p.platform === '쿠파스') || /(^|\.)coupang\.com/i.test(raw);
+  if (!isCoupang) return raw;
+  if (/[?&]subId=/i.test(raw)) return raw;
+  return raw + (raw.indexOf('?') >= 0 ? '&' : '?') + 'subId=' + encodeURIComponent(sid);
+}
+
+function buildChips() {
+  var catWrap = document.getElementById('catChips');
+  catWrap.innerHTML = '<span class="row-label">카테고리</span>' + CATEGORIES.map(function (c) {
+    return '<button type="button" class="chip" data-kind="cat" data-value="' + esc(c) + '" aria-pressed="' + (c === state.cat ? 'true' : 'false') + '">' + esc(c) + '</button>';
+  }).join('');
+  var platWrap = document.getElementById('platChips');
+  platWrap.innerHTML = '<span class="row-label">플랫폼</span>' + PLATFORMS.map(function (p) {
+    return '<button type="button" class="chip" data-kind="plat" data-value="' + esc(p) + '" aria-pressed="' + (p === state.plat ? 'true' : 'false') + '">' + esc(p) + '</button>';
+  }).join('');
+}
+
+function filtered() {
+  var q = state.q.trim().toLowerCase();
+  return PRODUCTS.filter(function (p) {
+    if (state.cat !== '전체' && p.category !== state.cat) return false;
+    if (state.plat !== '전체' && p.platform !== state.plat) return false;
+    if (q) {
+      var hay = [p.title, p.hook, p.category, p.platform].join(' ').toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+
+function cardHTML(p) {
+  var raw = String(p.url || '').trim();
+  var ready = isReadyUrl(raw);
+  var href = ready ? withSubId(raw, p) : '#link-pending';
+  var price = Number(p.price || 0);
+  var buy = ready
+    ? '<a class="buy" href="' + esc(href) + '" target="_blank" rel="nofollow sponsored noopener" data-product="' + esc(p.id) + '">최저가 확인하기'
+      + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>'
+    : '<a class="buy buy-off" href="#link-pending" data-pending="true" data-product="' + esc(p.id) + '" aria-disabled="true">제휴 링크 연결 대기</a>';
+  return '<article class="card" data-id="' + esc(p.id) + '" data-pending="' + (ready ? 'false' : 'true') + '">'
+    + '<div class="tags">'
+    +   '<span class="tag">' + esc(p.category) + '</span>'
+    +   '<span class="tag tag-plat" data-p="' + esc(p.platform) + '"><i class="dot"></i>' + esc(p.platform) + '</span>'
+    +   (price >= 200000 ? '<span class="tag tag-plus">20만+</span>' : '')
+    +   (!ready ? '<span class="tag tag-wait" data-pending="true">링크 연결 대기</span>' : '')
+    + '</div>'
+    + '<h3 class="title">' + esc(p.title) + '</h3>'
+    + '<p class="hook">' + esc(p.hook || '') + '</p>'
+    + '<div class="price-row"><span class="price">' + fmtWon(price) + '</span><span class="price-cap">' + esc(PRICE_CHECKED) + ' 최저가</span></div>'
+    + buy
+    + '<p class="cdisc">' + esc(DISCLOSURE[p.platform] || '') + '</p>'
+    + '</article>';
+}
+
+function render() {
+  var list = filtered();
+  var grid = document.getElementById('grid');
+  grid.innerHTML = list.map(cardHTML).join('');
+  document.getElementById('resultCount').textContent = '총 ' + list.length + '개 상품';
+  document.getElementById('empty').hidden = list.length > 0;
+  document.getElementById('checkedNote').textContent = '가격 확인일 ' + PRICE_CHECKED;
+
+  var note = document.getElementById('pendingNote');
+  var pendingCnt = PRODUCTS.filter(function (p) { return !isReadyUrl(p.url); }).length;
+  if (pendingCnt > 0) {
+    note.hidden = false;
+    note.textContent = '제휴 링크 연결 대기 ' + pendingCnt + '개 — PRODUCTS의 url에 내 제휴 링크(https://…)를 넣으면 버튼이 바로 열려요';
+  } else {
+    note.hidden = true;
+  }
+
+  var chips = document.querySelectorAll('.chip');
+  for (var i = 0; i < chips.length; i++) {
+    var c = chips[i];
+    var on = (c.dataset.kind === 'cat' && c.dataset.value === state.cat) || (c.dataset.kind === 'plat' && c.dataset.value === state.plat);
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  buildChips();
+  render();
+
+  document.getElementById('search').addEventListener('input', function (e) {
+    state.q = e.target.value || '';
+    render();
+  });
+
+  document.addEventListener('click', function (e) {
+    var off = e.target.closest ? e.target.closest('.buy-off') : null;
+    if (off) { e.preventDefault(); return; }
+    var chip = e.target.closest ? e.target.closest('.chip') : null;
+    if (!chip) return;
+    if (chip.dataset.kind === 'cat') state.cat = chip.dataset.value;
+    if (chip.dataset.kind === 'plat') state.plat = chip.dataset.value;
+    render();
+  });
+});
+</script>
+</body>
+</html>
